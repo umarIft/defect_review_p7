@@ -1,171 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Defect Record Review</title>
 <style>
 :root{--ink:#172033;--muted:#667085;--line:#d8dee9;--panel:#fff;--bg:#f4f6fa;--blue:#2457c5;--pale:#edf3ff;--green:#eaf7ef;--amber:#fff6df}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:#172b4d;color:#fff;padding:18px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header h1{font-size:20px;margin:0}header .sub{color:#d8e2f2;font-size:13px}
-main{max-width:1450px;margin:22px auto;padding:0 18px 50px}
-.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:18px}
-button,.button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}
-button.secondary{background:#e8edf5;color:#26344d}button:disabled{opacity:.4;cursor:not-allowed}
-input[type=search]{min-width:220px;flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit}
-#counter{font-weight:700;margin:0 8px}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:26px;align-items:stretch}
-.stage{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #172b4d0b;overflow:visible}
-.stage:not(:last-child):after{content:"➜";position:absolute;right:-24px;top:24px;color:var(--blue);font-size:20px;font-weight:800;z-index:2}
-.stage h2{font-size:15px;margin:0;padding:13px 15px;border-bottom:1px solid var(--line);background:var(--pale);border-radius:12px 12px 0 0}
-.stage .body{padding:14px;max-height:70vh;overflow:auto}
-.stage.release h2{background:#edf3ff}.stage.issue h2{background:#eef8f1}.stage.fix h2{background:#fff5e5}.stage.induce h2{background:#f4efff}
-.field{margin:0 0 12px}.field:last-child{margin-bottom:0}.key{font-size:11px;text-transform:uppercase;letter-spacing:.055em;color:var(--muted);font-weight:750;margin-bottom:3px}
-.value{white-space:pre-wrap;overflow-wrap:anywhere}.value a{color:var(--blue)}.empty{color:var(--muted);font-style:italic}
-details.subbox{border:1px solid var(--line);border-radius:8px;margin:9px 0;background:#fff}
-details.subbox summary{padding:9px 10px;cursor:pointer;font-weight:700;background:#f8f9fc;border-radius:8px}
-details.subbox .inside{padding:10px;border-top:1px solid var(--line)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:10px;border-radius:6px;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:360px;overflow:auto;margin:5px 0}
-ul{padding-left:20px;margin:5px 0}.pr-card{border:1px solid #dfe5ef;border-radius:9px;margin:10px 0;padding:10px;background:#fcfdff}
-.pr-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:750}.pr-head a{color:var(--blue);text-decoration:none}
-.classification{margin-top:20px;border:1px solid #e8cf84;background:var(--amber);border-radius:12px;padding:14px}
-.classification h2{font-size:16px;margin:0 0 5px}.classification p{margin:0 0 9px;color:#6b5a2a;font-size:13px}
-textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:#fff}
-.feedback{margin-top:18px}.feedback h2{font-size:18px;margin:0 0 10px}.authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.author{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.author h3{font-size:14px;margin:0 0 8px}
-.status{color:var(--muted);font-size:12px;margin-left:auto}
-.note{font-size:12px;color:var(--muted);margin-top:10px}
-@media(max-width:1050px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.stage:nth-child(2):after{display:none}.stage .body{max-height:55vh}}
-@media(max-width:620px){.flow{grid-template-columns:1fr;gap:14px}.stage:after{display:none!important}.authors{grid-template-columns:1fr}.stage .body{max-height:none}}
-</style>
-</head>
-<body>
-<header>
- <div><h1>Defect Record Review</h1><div class="sub">Release note → detailed issue → fixing PRs → inducing PRs</div></div>
- <div class="sub">Static review site · feedback is stored in this browser</div>
-</header>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#172b4d;color:#fff;padding:17px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}header h1{font-size:20px;margin:0}header .sub{color:#d8e2f2;font-size:12px}
+main{max-width:1800px;margin:20px auto;padding:0 16px 46px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:16px}
+button,.button{border:0;border-radius:8px;padding:8px 13px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#e8edf5;color:#26344d}button:disabled{opacity:.4;cursor:not-allowed}input[type=search]{min-width:190px;flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}#counter{font-weight:700;margin:0 5px}
+/* Issue is deliberately narrower; PR evidence gets the space it needs. */
+.flow{display:grid;grid-template-columns:minmax(180px,.82fr) minmax(205px,.96fr) minmax(340px,1.55fr) minmax(290px,1.25fr);gap:20px;align-items:stretch}
+.stage{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 8px #172b4d0b;overflow:visible}.stage:not(:last-child):after{content:"➜";position:absolute;right:-19px;top:22px;color:var(--blue);font-size:17px;font-weight:800;z-index:2}
+.stage h2{font-size:14px;margin:0;padding:12px 13px;border-bottom:1px solid var(--line);background:var(--pale);border-radius:11px 11px 0 0}.stage .body{padding:12px;max-height:72vh;overflow:auto}.stage.release h2{background:#edf3ff}.stage.issue h2{background:#eef8f1}.stage.fix h2{background:#fff5e5}.stage.induce h2{background:#f4efff}
+.field{margin:0 0 10px}.field:last-child{margin-bottom:0}.key{font-size:10px;text-transform:uppercase;letter-spacing:.055em;color:var(--muted);font-weight:750;margin-bottom:3px}.value{white-space:pre-wrap;overflow-wrap:anywhere}.value a,.pr-head a{color:var(--blue)}.empty{color:var(--muted);font-style:italic}
+details.subbox{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff}details.subbox summary{padding:8px 9px;cursor:pointer;font-weight:700;background:#f8f9fc;border-radius:8px}details.subbox .inside{padding:9px;border-top:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:9px;border-radius:6px;font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:360px;overflow:auto;margin:5px 0}ul{padding-left:18px;margin:5px 0}.pr-card{border:1px solid #dfe5ef;border-radius:8px;margin:9px 0;padding:9px;background:#fcfdff}.pr-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:750}.pr-head a{text-decoration:none}.pr-meta{color:var(--muted);font-size:11px;margin-top:3px}.comment{border-left:3px solid #c8d6f5;padding:7px 9px;margin:8px 0;background:#f8faff;border-radius:0 7px 7px 0}.comment-head{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px}.file-list li{overflow-wrap:anywhere}
+.classification{margin-top:18px;border:1px solid #e8cf84;background:var(--amber);border-radius:11px;padding:13px}.classification h2{font-size:15px;margin:0 0 5px}.classification p{margin:0 0 8px;color:#6b5a2a;font-size:12px}textarea{width:100%;min-height:82px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;background:#fff}.feedback{margin-top:17px}.feedback h2{font-size:17px;margin:0 0 9px}.authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.author{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px}.author h3{font-size:13px;margin:0 0 7px}.status{color:var(--muted);font-size:11px;margin-left:auto}.note{font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:1250px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.stage:nth-child(2):after{display:none}.stage .body{max-height:58vh}}
+@media(max-width:650px){.flow{grid-template-columns:1fr;gap:13px}.stage:after{display:none!important}.authors{grid-template-columns:1fr}.stage .body{max-height:none}}
+</style></head><body>
+<header><div><h1>Defect Record Review</h1><div class="sub">Release note → detailed issue → fixing PRs → inducing PRs</div></div><div class="sub">Static review site · feedback is stored in this browser</div></header>
 <main>
- <div class="toolbar">
-  <button class="secondary" id="prev">← Previous</button>
-  <span id="counter">Loading records…</span>
-  <button id="next">Next →</button>
-  <input id="search" type="search" placeholder="Find issue ID or title…" aria-label="Find issue ID or title">
-  <button class="secondary" id="goSearch">Go</button>
-  <button class="secondary" id="export">Export feedback</button>
- </div>
- <div class="flow">
-  <section class="stage release"><h2>1 · Release note description</h2><div class="body" id="release"></div></section>
-  <section class="stage issue"><h2>2 · Detailed issue</h2><div class="body" id="issue"></div></section>
-  <section class="stage fix"><h2>3 · Fixing PR details</h2><div class="body" id="fix"></div></section>
-  <section class="stage induce"><h2>4 · Inducing PR details</h2><div class="body" id="induce"></div></section>
- </div>
- <section class="classification">
-  <h2>LLM classification summary</h2>
-  <p>This field is not present in the supplied dataset. Add or paste the classification summary for this record here; it will be saved locally in this browser.</p>
-  <textarea id="classificationText" placeholder="LLM classification summary (to be added)…"></textarea>
- </section>
- <section class="feedback">
-  <h2>Reviewer feedback</h2>
-  <div class="authors">
-   <div class="author"><h3>Author A</h3><textarea id="feedbackA" placeholder="Feedback for this defect record…"></textarea></div>
-   <div class="author"><h3>Author B</h3><textarea id="feedbackB" placeholder="Feedback for this defect record…"></textarea></div>
-   <div class="author"><h3>Author C</h3><textarea id="feedbackC" placeholder="Feedback for this defect record…"></textarea></div>
-  </div>
-  <div class="note">Feedback and classification notes autosave in this browser, keyed to the record's position and issue ID. Use “Export feedback” to download a JSON file for consolidation. They are not sent to the hosted site or shared automatically with other reviewers.</div>
- </section>
+<div class="toolbar"><button class="secondary" id="prev">← Previous</button><span id="counter">Loading records…</span><button id="next">Next →</button><input id="search" type="search" placeholder="Find issue ID or title…" aria-label="Find issue ID or title"><button class="secondary" id="goSearch">Go</button><button class="secondary" id="export">Export feedback</button></div>
+<div class="flow">
+<section class="stage release"><h2>1 · Release note description</h2><div class="body" id="release"></div></section>
+<section class="stage issue"><h2>2 · Detailed issue</h2><div class="body" id="issue"></div></section>
+<section class="stage fix"><h2>3 · Fixing PR details</h2><div class="body" id="fix"></div></section>
+<section class="stage induce"><h2>4 · Inducing PR details</h2><div class="body" id="induce"></div></section>
+</div>
+<section class="classification"><h2>LLM classification summary</h2><p>This field is not included in the supplied record. Add the classification summary here; it will be saved locally in this browser.</p><textarea id="classificationText" placeholder="LLM classification summary…"></textarea></section>
+<section class="feedback"><h2>Reviewer feedback</h2><div class="authors"><div class="author"><h3>Author A</h3><textarea id="feedbackA" placeholder="Feedback for this defect record…"></textarea></div><div class="author"><h3>Author B</h3><textarea id="feedbackB" placeholder="Feedback for this defect record…"></textarea></div><div class="author"><h3>Author C</h3><textarea id="feedbackC" placeholder="Feedback for this defect record…"></textarea></div></div><div class="note">Feedback and classification notes autosave in this browser, keyed to issue ID. Use “Export feedback” to download a JSON file for consolidation. They are not shared automatically with other reviewers.</div></section>
 </main>
 <script>
-let records=[], index=0, feedback={};
-const $=id=>document.getElementById(id);
+let records=[],index=0,feedback={};const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function norm(v){if(v===null||v===undefined||v==="")return null;return v}
-function linkify(s){let t=esc(s);return t.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
-function renderValue(v){
- if(v===null||v===undefined||v==="")return '<span class="empty">Not available in this record</span>';
- if(typeof v==="string"){
-  if(v.length>500 || v.includes('\n')) return `<pre>${esc(v)}</pre>`;
-  return `<div class="value">${linkify(v)}</div>`;
- }
- if(typeof v==="number"||typeof v==="boolean")return `<div class="value">${esc(v)}</div>`;
- if(Array.isArray(v)){
-  if(!v.length)return '<span class="empty">Empty</span>';
-  return `<ul>${v.map(x=>`<li>${renderInline(x)}</li>`).join('')}</ul>`;
- }
- return `<pre>${esc(JSON.stringify(v,null,2))}</pre>`;
-}
-function renderInline(v){
- if(v===null||v===undefined)return '<span class="empty">null</span>';
- if(typeof v==='object')return `<pre>${esc(JSON.stringify(v,null,2))}</pre>`;
- return esc(v);
-}
-function field(k,v){return `<div class="field"><div class="key">${esc(k.replace(/_/g,' '))}</div>${renderValue(v)}</div>`}
-function detailsBox(title,content,open=false){return `<details class="subbox" ${open?'open':''}><summary>${esc(title)}</summary><div class="inside">${content}</div></details>`}
-function asArray(v){if(v===null||v===undefined)return [];return Array.isArray(v)?v:[v]}
-function prLabel(p,i){if(p&&typeof p==='object')return p.number??p.pr??p.pr_number??`PR item ${i+1}`;return p??`Item ${i+1}`}
-function renderPrSection(section){
- if(!section)return '<div class="empty">This section is not present in the record.</div>';
- let out='';
- const prs=asArray(section.pr);
- if(prs.length){
-  out+=`<div class="key">Pull request records (${prs.length})</div>`;
-  prs.forEach((p,i)=>{
-   let url=p&&typeof p==='object'?(p.html_url||p.url):null;
-   let head=url?`<a href="${esc(url)}" target="_blank" rel="noopener">PR #${esc(prLabel(p,i))} ↗</a>`:`PR #${esc(prLabel(p,i))}`;
-   let body='';
-   if(p&&typeof p==='object')body=Object.entries(p).map(([k,v])=>field(k,v)).join('');
-   else body=renderValue(p);
-   out+=`<div class="pr-card"><div class="pr-head">${head}</div>${body}</div>`;
-  });
- } else out+='<div class="empty">No PR object available in this section.</div>';
- const excluded=new Set(['pr']);
- for(const [k,v] of Object.entries(section)){
-  if(excluded.has(k))continue;
-  const items=asArray(v);
-  if(!items.length){out+=detailsBox(k.replace(/_/g,' '),' <span class="empty">Empty</span>');continue;}
-  let content=items.map((item,i)=>{
-   let label=(item&&typeof item==='object')?(item.pr??item.pr_number??item.bfc_pr??item.bic_pr??item.commit??`Item ${i+1}`):`Item ${i+1}`;
-   return `<div class="pr-card"><div class="key">${esc(label)}</div>${renderValue(item)}</div>`;
-  }).join('');
-  out+=detailsBox(`${k.replace(/_/g,' ')} (${items.length})`,content);
- }
- return out;
-}
-function recordKey(r,i){let d=r.detailed_issue||{};return `${i}::${d.issue_id??'no-issue-id'}`}
-function loadFeedback(){
- try{feedback=JSON.parse(localStorage.getItem('defectReviewFeedback')||'{}')}catch(e){feedback={}}
-}
-function saveCurrent(){
- if(!records.length)return;
- const key=recordKey(records[index],index);
- feedback[key]={record_index:index,issue_id:records[index].detailed_issue?.issue_id??null,
-  classification:$('classificationText').value,
-  author_A:$('feedbackA').value,author_B:$('feedbackB').value,author_C:$('feedbackC').value,
-  updated_at:new Date().toISOString()};
- try{localStorage.setItem('defectReviewFeedback',JSON.stringify(feedback))}catch(e){console.warn('Could not save feedback locally',e)}
-}
-function display(){
- if(!records.length)return;
- const r=records[index]||{},d=r.detailed_issue||{};
- $('counter').textContent=`Record ${index+1} of ${records.length} · Issue ${d.issue_id??'ID unavailable'}`;
- $('prev').disabled=index===0;$('next').disabled=index===records.length-1;
- $('release').innerHTML=field('release note description',d.defect_description);
- const issueFields={...d};delete issueFields.defect_description;
- $('issue').innerHTML=Object.entries(issueFields).map(([k,v])=>field(k,v)).join('')||'<span class="empty">No detailed issue information.</span>';
- $('fix').innerHTML=renderPrSection(r.fixing_pr_details);
- $('induce').innerHTML=renderPrSection(r.inducing_pr_details);
- const saved=feedback[recordKey(r,index)]||{};
- $('classificationText').value=saved.classification||'';
- $('feedbackA').value=saved.author_A||'';
- $('feedbackB').value=saved.author_B||'';
- $('feedbackC').value=saved.author_C||'';
-}
-function move(n){saveCurrent();index=Math.max(0,Math.min(records.length-1,n));display();window.scrollTo({top:0,behavior:'smooth'})}
-$('prev').onclick=()=>move(index-1);$('next').onclick=()=>move(index+1);
-['classificationText','feedbackA','feedbackB','feedbackC'].forEach(id=>$(id).addEventListener('input',saveCurrent));
-function search(){let q=$('search').value.trim().toLowerCase();if(!q)return;let found=records.findIndex(r=>{let d=r.detailed_issue||{};return String(d.issue_id??'').toLowerCase()===q||String(d.title??'').toLowerCase().includes(q)});if(found<0){alert('No matching issue ID or title found.');return}move(found)}
-$('goSearch').onclick=search;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}
+function arr(v){return v==null?[]:(Array.isArray(v)?v:[v])}function label(k){return String(k).replace(/_/g,' ')}
+function scalar(v){if(v===null||v===undefined||v==='')return '<span class="empty">Not available</span>';if(typeof v==='string')return `<div class="value">${v.length>420||v.includes('\n')?`<pre>${esc(v)}</pre>`:linkify(v)}</div>`;return `<div class="value">${esc(v)}</div>`}
+function nested(v,depth=0){if(v===null||v===undefined||v==='')return '<span class="empty">Not available</span>';if(typeof v!=='object')return scalar(v);if(Array.isArray(v)){if(!v.length)return '<span class="empty">Empty</span>';return v.map((x,i)=>`<div class="pr-card"><div class="key">Item ${i+1}</div>${nested(x,depth+1)}</div>`).join('')}
+ return Object.entries(v).map(([k,x])=>{if(x&&typeof x==='object'){let n=Array.isArray(x)?x.length:Object.keys(x).length;return `<details class="subbox"><summary>${esc(label(k))} <span class="pr-meta">(${n} ${Array.isArray(x)?'items':'fields'})</span></summary><div class="inside">${nested(x,depth+1)}</div></details>`}return `<div class="field"><div class="key">${esc(label(k))}</div>${scalar(x)}</div>`}).join('')}
+function field(k,v){return `<div class="field"><div class="key">${esc(label(k))}</div>${nested(v)}</div>`}
+function prTitle(p,i){return p?.number??p?.pr??p?.pr_number??`PR item ${i+1}`}
+function renderPrSection(section){if(!section)return '<span class="empty">No data available in this section.</span>';let out='';const prs=arr(section.pr);
+ if(prs.length){out+=`<div class="key">Pull request records · ${prs.length}</div>`;prs.forEach((p,i)=>{const no=prTitle(p,i),url=p?.html_url||p?.url;const title=p?.title||'';out+=`<div class="pr-card"><div class="pr-head">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">PR #${esc(no)} ↗</a>`:`PR #${esc(no)}`} ${p?.state?`<span class="pr-meta">${esc(p.state)}</span>`:''}</div>${title?`<div><strong>${esc(title)}</strong></div>`:''}${p?.author_login?`<div class="pr-meta">Author: ${esc(p.author_login)}</div>`:''}<details class="subbox"><summary>PR metadata and description</summary><div class="inside">${nested(p)}</div></details></div>`})}
+ for(const [k,v] of Object.entries(section)){if(k==='pr')continue;const items=arr(v);if(!items.length){out+=`<details class="subbox"><summary>${esc(label(k))} (0)</summary><div class="inside"><span class="empty">Empty</span></div></details>`;continue}
+ if(k==='code_review_comments'){out+=`<details class="subbox"><summary>Code review comments (${items.length})</summary><div class="inside">${items.map((c,i)=>`<div class="comment"><div class="comment-head">Comment ${i+1}${c.author?' · '+esc(c.author):''}${c.created_at?' · '+esc(c.created_at):''}${c.path?' · '+esc(c.path):''}</div>${c.body!==undefined?scalar(c.body):nested(c)}${c.diff_hunk?`<details class="subbox"><summary>Relevant diff hunk</summary><div class="inside"><pre>${esc(c.diff_hunk)}</pre></div></details>`:''}${Object.entries(c).filter(([x])=>!['body','diff_hunk','author','created_at','path'].includes(x)).map(([x,y])=>field(x,y)).join('')}</div>`).join('')}</div></details>`;continue}
+ if(k==='sonar_qube_diff'){out+=`<details class="subbox"><summary>SonarQube analysis (${items.length})</summary><div class="inside">${items.map((x,i)=>`<details class="subbox"><summary>Analysis ${i+1}${x.bfc_pr?' · PR #'+esc(x.bfc_pr):''}${x.commit?' · '+esc(String(x.commit).slice(0,10)):''}</summary><div class="inside">${nested(x)}</div></details>`).join('')}</div></details>`;continue}
+ const content=items.map((x,i)=>{if(k==='changed_files'&&Array.isArray(x))return `<ul class="file-list">${x.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;if(k==='code_diff'&&x?.diff)return `<div class="field"><div class="key">PR #${esc(x.pr??'')}</div><pre>${esc(x.diff)}</pre></div>`;return `<div class="pr-card">${nested(x)}</div>`}).join('');out+=`<details class="subbox"><summary>${esc(label(k))} (${items.length})</summary><div class="inside">${content}</div></details>`}
+ return out||'<span class="empty">No PR details available.</span>'}
+function keyFor(r){return String(r?.detailed_issue?.issue_id??'record-'+index)}function loadFeedback(){try{feedback=JSON.parse(localStorage.getItem('defectReviewFeedback')||'{}')}catch(e){feedback={}}}
+function saveCurrent(){if(!records.length)return;feedback[keyFor(records[index])]={issue_id:records[index]?.detailed_issue?.issue_id??null,classification:$('classificationText').value,author_A:$('feedbackA').value,author_B:$('feedbackB').value,author_C:$('feedbackC').value,updated_at:new Date().toISOString()};try{localStorage.setItem('defectReviewFeedback',JSON.stringify(feedback))}catch(e){console.warn('Could not save feedback locally',e)}}
+function display(){if(!records.length)return;const r=records[index]||{},d=r.detailed_issue||{};$('counter').textContent=`Record ${index+1} of ${records.length} · Issue ${d.issue_id??'ID unavailable'}`;$('prev').disabled=index===0;$('next').disabled=index===records.length-1;
+ $('release').innerHTML=field('release note description',d.defect_description);const issue={...d};delete issue.defect_description;const compact=['issue_id','issue_url','title','state','created_at','closed_at','labels','issue_id_release_note','inducing_pr_number','fixing_pr_number'];let ordered={};compact.forEach(k=>{if(k in issue){ordered[k]=issue[k];delete issue[k]}});$('issue').innerHTML=Object.entries(ordered).map(([k,v])=>field(k,v)).join('')+(Object.keys(issue).length?`<details class="subbox"><summary>Full issue description and remaining fields</summary><div class="inside">${nested(issue)}</div></details>`:'');$('fix').innerHTML=renderPrSection(r.fixing_pr_details);$('induce').innerHTML=renderPrSection(r.inducing_pr_details);
+ const saved=feedback[keyFor(r)]||{};$('classificationText').value=saved.classification||'';$('feedbackA').value=saved.author_A||'';$('feedbackB').value=saved.author_B||'';$('feedbackC').value=saved.author_C||''}
+function move(n){saveCurrent();index=Math.max(0,Math.min(records.length-1,n));display();window.scrollTo({top:0,behavior:'smooth'})}$('prev').onclick=()=>move(index-1);$('next').onclick=()=>move(index+1);['classificationText','feedbackA','feedbackB','feedbackC'].forEach(id=>$(id).addEventListener('input',saveCurrent));
+function search(){const q=$('search').value.trim().toLowerCase();if(!q)return;const found=records.findIndex(r=>{const d=r.detailed_issue||{};return String(d.issue_id??'').toLowerCase()===q||String(d.title??'').toLowerCase().includes(q)});if(found<0){alert('No matching issue ID or title found.');return}move(found)}$('goSearch').onclick=search;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 $('export').onclick=()=>{saveCurrent();const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),feedback:Object.values(feedback)},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='defect-review-feedback.json';a.click();URL.revokeObjectURL(a.href)};
-fetch('./defects.json.gz').then(r=>{if(!r.ok)throw new Error('Could not load defects.json.gz');return r.arrayBuffer()}).then(buf=>new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json()).then(data=>{records=data;loadFeedback();display()}).catch(err=>{$('counter').textContent='Could not load the dataset';$('release').textContent=err.message+' — make sure index.html and defects.json.gz are in the same folder, use a modern browser with DecompressionStream support, and open the site through a local web server or GitHub Pages.'});
-</script>
-</body></html>
+fetch('./defects.json.gz').then(r=>{if(!r.ok)throw new Error('Could not load defects.json.gz');return r.arrayBuffer()}).then(buf=>new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json()).then(data=>{records=Array.isArray(data)?data:[data];loadFeedback();display()}).catch(err=>{$('counter').textContent='Could not load the dataset';$('release').textContent=err.message+' — keep index.html and defects.json.gz in the same folder and open through a local web server or GitHub Pages.'});
+</script></body></html>
