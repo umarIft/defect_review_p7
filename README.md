@@ -20,3 +20,6 @@ Run `python -m http.server 8000` in this folder and open http://localhost:8000.
 - Use **Export feedback** to download a JSON file for consolidation. Reviewers on separate devices do not share feedback automatically.
 
 The LLM classification summary is intentionally a manual field because it is not present in the supplied example record.
+
+
+Code diffs are displayed with stronger visual highlighting: added lines use a green background and left border, removed lines use a reddish background and left border, and unchanged context remains neutral.
