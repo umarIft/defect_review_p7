@@ -23,3 +23,18 @@ The LLM classification summary is intentionally a manual field because it is not
 
 
 Code diffs are displayed with stronger visual highlighting: added lines use a green background and left border, removed lines use a reddish background and left border, and unchanged context remains neutral.
+
+
+## Diff truncation metadata
+
+Each `code_diff` entry can include a `truncation` object:
+
+- `truncated`: whether the diff content was shortened.
+- `character_limit`: configured maximum character count.
+- `original_character_count`: character count before truncation.
+- `included_character_count`: character count retained.
+- `omitted_character_count`: character count omitted.
+
+The review page displays a **TRUNCATED** or **COMPLETE** indicator and the available counts for each diff. It also renders added lines in green, removed lines in red, hunk headers in muted blue, and file metadata in grey. If the truncation object is absent, the page displays “No truncation metadata” rather than assuming the diff is complete.
+
+The page also accepts a legacy boolean `truncated` field if present.
